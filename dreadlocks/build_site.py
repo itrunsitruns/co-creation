@@ -44,7 +44,24 @@ SHOPEE={
  "CS55--01--00":"https://tw.shp.ee/GisaP7go","CS56--01--00":"https://tw.shp.ee/nzMSbrvF",
 }
 # 已售完：卡片保留（照片還在），但不給購買按鈕。
-SOLD={"PON--96--O-S","PON--548--O-S","CS48--41--00","LIC20--00--O-S","CS52--27--00","CS52--34--00"}
+# 庫存（2026-12-25 Φiaööna 實際清點）。更新庫存只改這裡的數字；0 = 自動顯示已售完、不給購買按鈕。
+STOCK={
+ "CS52--2--00":1,"CS52--22--00":1,"CS52--27--00":0,"CS52--34--00":0,"CS52--86--00":1,
+ "CS51--2--00":1,"CS51--7--00":1,"CS51--69--00":1,"CS51--111--00":1,"CS51--116--00":0,
+ "CS48--15--00":2,"CS48--22--00":1,"CS48--26--00":2,"CS48--41--00":0,
+ "CS47--22--00":0,"CS47--33--00":2,"CS47--92--00":2,
+ "CS46--23--00":2,"CS46--50--00":2,"CS46--70--00":2,
+ "CS45--50--00":2,"CS45--41--00":0,"CS45--92--00":1,
+ "LIC06--00--O-S":1,"LIC07--00--O-S":1,"LIC19--00--O-S":1,"LIC20--00--O-S":0,
+ "PON--7--O-S":0,"PON--11--O-S":0,"PON--17--O-S":1,"PON--42--O-S":0,"PON--77--O-S":1,
+ "PON--86--O-S":1,"PON--96--O-S":1,"PON--103--O-S":1,"PON--548--O-S":1,
+ "CS10--6--00":1,"CS53--01--00":2,"CS54--01--00":2,"CS55--01--00":2,"CS56--01--00":1,
+ "CS57--01--00":2,"CS58--01--00":2,"CS60--01--00":1,"CS61--01--00":2,"CS62--01--00":0,
+ "CS63--01--00":2,"CS64--01--00":1,"CS66--01--00":1,"CS68--01--00":1,"CS69--01--00":2,
+ "CS70--01--00":2,"CS71--01--00":1,"CS72--01--00":0,"CS73--01--00":2,"CS74--01--00":2,
+}
+assert set(STOCK)=={r[0] for r in ROWS}, set(STOCK)^{r[0] for r in ROWS}
+SOLD={k for k,n in STOCK.items() if n==0}
 fam=lambda s: s[:3] if s.startswith("LIC") else ("PON" if s.startswith("PON") else s.split("--")[0])
 price=lambda s: 2380 if s.startswith("PON") else (1680 if s.startswith("LIC") else (1820 if s.startswith("CS10") else 1400))
 key=lambda s: s.replace("--","_").replace(" ","")
@@ -83,6 +100,7 @@ def card(sku,color,mat,size):
         rail=f'<div class="rail">{ts}</div>'
     sold=sku in SOLD; link=SHOPEE.get(sku)
     badge='<span class="sold-badge">已售完 Sold Out</span>' if sold else ''
+    stock='' if sold else f'<p class="stock">庫存 {STOCK[sku]} 件</p>\n          '
     if sold: buy='<span class="soldout">已售完 Sold Out</span>'
     elif link: buy=f'<a class="shopee" href="{esc(link)}" target="_blank" rel="noopener" aria-label="前往蝦皮購買">前往蝦皮購買</a>'
     else: buy='<a class="shopee" href="#" aria-label="前往蝦皮購買">前往蝦皮購買</a>'
@@ -95,7 +113,7 @@ def card(sku,color,mat,size):
           <p class="he-name">{esc(he)}</p>
           <h3>{esc(zh)}・{esc(czh)}</h3>
           <p class="meta">{esc(color)}　|　{esc(mat)}　|　{esc(size)}{unit}</p>
-          <p class="skuline"><span class="sku">{esc(sku)}</span><span class="origin">{esc(origin)}</span></p>
+          {stock}<p class="skuline"><span class="sku">{esc(sku)}</span><span class="origin">{esc(origin)}</span></p>
           <div class="buy"><span class="price">NT$ {pr:,}</span>{buy}</div>
         </div>
       </div>'''

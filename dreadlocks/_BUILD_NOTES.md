@@ -46,7 +46,8 @@ Develop on a `claude/...` branch, then:
 ## 蝦皮連結 / 已售完（build_site.py 內）
 - `SHOPEE = {SKU: 網址}`。一個賣場賣好幾色的，就好幾個 SKU 指到同一個網址
   （目前 CS45 三色、CS47 三色、CS48 四色各共用一個賣場）。沒登記的 SKU 按鈕維持 `href="#"`。
-- `SOLD = {SKU, ...}`：卡片保留、照片還在，但主圖左上加「已售完 Sold Out」角標、圖片轉灰，
+- `STOCK = {SKU: 件數}`：更新庫存只改這裡，再跑 build_site.py。卡片顯示「庫存 N 件」；0 會自動進 `SOLD`。
+- `SOLD`（由 STOCK 自動算出）：卡片保留、照片還在，但主圖左上加「已售完 Sold Out」角標、圖片轉灰，
   購買按鈕換成不可點的 `<span class="soldout">`。售完優先於連結（CS48--41 有賣場但已售完）。
 - 售完樣式的 CSS 住在 `index.html` 的 `<style>`（`.soldout` / `.sold-badge` / `.card.sold`），
   build_site.py 會原封不動保留 head，所以改樣式要直接改 index.html。
@@ -74,6 +75,9 @@ Develop on a `claude/...` branch, then:
   CS48-Yellow.gif→CS48_41_00（Orange）、CS52.gif→CS52_27_00（Cream）、20261002_102851→CS53、
   20261002_102911→CS56、20261002_104113→PON_103（Gold）。
 - 尚無 GIF：CS60、LIC20、CS52 Smoky Pink、PON 86/96/548。
+
+## 2026-12-25 更新：庫存
+- 依 Φiaööna 清點加入 STOCK 與「庫存 N 件」顯示。天藍 PON--96、酪梨綠 PON--548 從已售完改回有貨（還沒有蝦皮連結）。
 
 ## Pending
 - 還沒有蝦皮連結的 32 款：CS10、CS51、CS52、CS53、CS54、CS57～CS74、LIC 全系列。
