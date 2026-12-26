@@ -90,3 +90,4 @@ which are fine for web and for Shopify import.
 
 ## 2026-12-26 更新：庫存
 - PON--103（針織斗篷・金）售出 1 件，庫存 0，改為已售完。
+- PON--548（針織斗篷・酪梨綠）售完，庫存 0。
