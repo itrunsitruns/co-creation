@@ -87,3 +87,6 @@ Develop on a `claude/...` branch, then:
 Full-resolution photo originals were organised by SKU in `/home/user/official_photos/by_sku/`
 during the build session (ephemeral container — NOT in git). The committed `assets/` are ~1000px,
 which are fine for web and for Shopify import.
+
+## 2026-12-26 更新：庫存
+- PON--103（針織斗篷・金）售出 1 件，庫存 0，改為已售完。
